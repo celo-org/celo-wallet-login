@@ -21,7 +21,7 @@ export default function SignIn() {
     try {
       const { data, error } = await supabase.auth.signInWithWeb3({
         chain: "ethereum", // Supabase's name for every EVM chain, Celo included
-        statement: "Sign in to the Celo wallet login demo. This doesn't move any funds or cost gas.",
+        statement: "Sign in to the Celo wallet login demo. This only confirms your wallet and doesn't move any funds.",
         wallet: wallet.provider,
         options: { signInWithEthereum: { chainId: CELO_CHAIN_ID } }, // the message names Celo even if the wallet is on another chain
       })
@@ -43,8 +43,8 @@ export default function SignIn() {
       <p className="eyebrow">Demo · Sign-In with Ethereum on Celo · Supabase Auth</p>
       <h1>Sign in with your Celo wallet</h1>
       <p className="lead">
-        No email, no password. Your wallet signs a message, Supabase Auth checks it and gives you a session. Signing doesn&apos;t move
-        any funds or cost gas.
+        No email, no password. Your wallet signs a message, Supabase Auth checks it and gives you a session. Signing happens
+        offchain and doesn&apos;t move any funds. Built for desktop browser wallets such as MetaMask.
       </p>
 
       {miniPay ? (

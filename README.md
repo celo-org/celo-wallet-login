@@ -1,12 +1,12 @@
 # celo-wallet-login
 
-Sign in with a browser wallet on Celo through Sign-In with Ethereum ([EIP-4361](https://eips.ethereum.org/EIPS/eip-4361)) and [Supabase Auth](https://supabase.com/docs/guides/auth/auth-web3). The user signs a message, nothing goes on chain, no gas, no email or password. Supabase returns a normal session, and row level security only lets a user read their own notes after a sign-in on Celo mainnet (chain ID `42220`).
+Sign in with a browser wallet on Celo through Sign-In with Ethereum ([EIP-4361](https://eips.ethereum.org/EIPS/eip-4361)) and [Supabase Auth](https://supabase.com/docs/guides/auth/auth-web3). The user signs a message offchain, with no email or password. Supabase returns a normal session, and row level security only lets a user read their own notes after a sign-in on Celo mainnet (chain ID `42220`).
 
 Live demo: https://supabase.celobuilders.xyz (use a desktop browser with MetaMask or another wallet extension).
 
 ## Limits
 
-- **Browser extension wallets only**, such as MetaMask, found through EIP-6963 on desktop. Mobile and in-app wallets are out of scope for this demo.
+- **Desktop browser wallets only.** This demo is built for desktop browser wallets such as MetaMask, found through EIP-6963. MiniPay and other mobile wallets are outside its scope (see the MiniPay note under [What it shows](#what-it-shows)).
 - **Smart contract wallets aren't supported yet.** Supabase Auth only accepts regular (EOA) signatures of 65 bytes, so Safe and ERC-4337 accounts fail with `signature must be 65 bytes long`.
 - **Rate limit Web3 sign-ins.** A wallet account has no email or phone, and creating wallets is free and easy to automate. Supabase allows 30 Web3 sign-ins per 5 minutes per IP address by default (`rate_limit_web3`). Tune it in **Authentication → Rate Limits**, and consider [CAPTCHA protection](https://supabase.com/docs/guides/auth/auth-captcha): `signInWithWeb3` accepts `options.captchaToken`. See [Potential for abuse](https://supabase.com/docs/guides/auth/auth-web3#potential-for-abuse).
 
